@@ -1,17 +1,62 @@
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
-import React from "react";
+import { Alert, Button, StyleSheet, Text, TextInput, View } from "react-native";
+import React, { useState } from "react";
 import { s, vs } from "react-native-size-matters";
 import AppButton from "../../Components/AppButton";
 import { AppColors } from "../../Constants/AppColors";
 import { useNavigation } from "@react-navigation/native";
+import AppLoadingButton from "../../Components/AppLoadingButton";
 
 const LogIn = ({ setUser }) => {
-  const navigation = useNavigation();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogIn = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(
+        "https://cardly.webwaki.ir/api/auth/login.php",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            email: email.toLowerCase(),
+            password: password,
+          }),
+        },
+      );
+      const data = await response.json();
+      console.log(data);
+
+      if (response.ok && data.status === "success") {
+        setLoading(false);
+        setUser("profile");
+      } else {
+        Alert.alert("Login Failed", data.message || "Invalid credentials.");
+        setLoading(false);
+      }
+    } catch (e) {
+      console.log(e);
+      setLoading(false);
+    }
+  };
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <TextInput placeholder="email" style={styles.TextInputs} />
-      <TextInput placeholder="password" style={styles.TextInputs} />
-      <AppButton primary text="Log in" onPress={() => setUser("profile")} />
+      <TextInput
+        placeholder="email"
+        style={styles.TextInputs}
+        onChangeText={setEmail}
+      />
+      <TextInput
+        placeholder="password"
+        style={styles.TextInputs}
+        onChangeText={setPassword}
+      />
+      {loading ? (
+        <AppLoadingButton />
+      ) : (
+        <AppButton primary text="Log in" onPress={() => handleLogIn()} />
+      )}
       <AppButton secondary text="Sign up" onPress={() => setUser("signUp")} />
     </View>
   );
