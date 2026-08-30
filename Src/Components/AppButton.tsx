@@ -3,11 +3,22 @@ import React from "react";
 import { s, vs } from "react-native-size-matters";
 import { AppColors } from "../Constants/AppColors";
 
-const AppButton = ({ text, primary = false, secondary = false }) => {
+const AppButton = ({
+  text,
+  primary = false,
+  secondary = false,
+  onPress,
+  style,
+}) => {
   if (primary) {
     return (
       <TouchableOpacity
-        style={[styles.container, { backgroundColor: AppColors.primary }]}
+        onPress={onPress}
+        style={[
+          styles.container,
+          { backgroundColor: AppColors.primary },
+          style,
+        ]}
       >
         <Text style={{ fontSize: s(17), color: "white" }}>{text}</Text>
       </TouchableOpacity>
@@ -16,7 +27,8 @@ const AppButton = ({ text, primary = false, secondary = false }) => {
   if (secondary) {
     return (
       <TouchableOpacity
-        style={[styles.container, { backgroundColor: "white" }]}
+        onPress={onPress}
+        style={[styles.container, { backgroundColor: "white" }, style]}
       >
         <Text style={{ fontSize: s(15), color: AppColors.primary }}>
           {text}

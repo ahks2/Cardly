@@ -6,11 +6,14 @@ import MainAppNavigation from "./Src/Navigationn/MainAppNavigation";
 
 export default function App() {
   return (
-    <AppSafeView>
-      <NavigationContainer>
-        <MainAppNavigation />
-      </NavigationContainer>
-    </AppSafeView>
+    <>
+      {/* <View style={{ backgroundColor: "black" }}></View> */}
+      <AppSafeView>
+        <NavigationContainer>
+          <MainAppNavigation />
+        </NavigationContainer>
+      </AppSafeView>
+    </>
   );
 }
 

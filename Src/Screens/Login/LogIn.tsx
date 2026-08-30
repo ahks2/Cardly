@@ -3,15 +3,16 @@ import React from "react";
 import { s, vs } from "react-native-size-matters";
 import AppButton from "../../Components/AppButton";
 import { AppColors } from "../../Constants/AppColors";
+import { useNavigation } from "@react-navigation/native";
 
-const LogIn = () => {
+const LogIn = ({ setUser }) => {
+  const navigation = useNavigation();
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
       <TextInput placeholder="email" style={styles.TextInputs} />
       <TextInput placeholder="password" style={styles.TextInputs} />
-
-      <AppButton primary text="Log in" />
-      <AppButton secondary text="Sign up" />
+      <AppButton primary text="Log in" onPress={() => setUser("profile")} />
+      <AppButton secondary text="Sign up" onPress={() => setUser("signUp")} />
     </View>
   );
 };

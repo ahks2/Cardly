@@ -5,15 +5,14 @@ import AppButton from "../../Components/AppButton";
 import { AppColors } from "../../Constants/AppColors";
 import { s, vs } from "react-native-size-matters";
 
-const SignUp = () => {
+const SignUp = ({ setUser }) => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
       <TextInput placeholder="name" style={styles.TextInputs} />
 
       <TextInput placeholder="email" style={styles.TextInputs} />
       <TextInput placeholder="password" style={styles.TextInputs} />
-      <AppButton primary text="Log in" />
-      <AppButton secondary text="Sign up" />
+      <AppButton primary text="Register" onPress={() => setUser("profile")} />
     </View>
   );
 };
