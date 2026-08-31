@@ -3,15 +3,18 @@ import { StyleSheet, Text, View } from "react-native";
 import AppSafeView from "./Src/Components/AppSafeView";
 import { NavigationContainer } from "@react-navigation/native";
 import MainAppNavigation from "./Src/Navigationn/MainAppNavigation";
-
+import { Provider } from "react-redux";
+import Store from "./Src/Redux/Store";
 export default function App() {
   return (
     <>
       {/* <View style={{ backgroundColor: "black" }}></View> */}
       <AppSafeView>
-        <NavigationContainer>
-          <MainAppNavigation />
-        </NavigationContainer>
+        <Provider store={Store}>
+          <NavigationContainer>
+            <MainAppNavigation />
+          </NavigationContainer>
+        </Provider>
       </AppSafeView>
     </>
   );

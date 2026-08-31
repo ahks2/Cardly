@@ -6,36 +6,41 @@ import AppListIcons from "../Components/AppListIcons";
 import { AppColors } from "../Constants/AppColors";
 import { s, vs } from "react-native-size-matters";
 import AppButton from "../Components/AppButton";
+import { useDispatch, useSelector } from "react-redux";
+import { logoutsuccess } from "../Redux/Slicers/AuthSlicer";
 
 const Profile = () => {
-  const [user, setUser] = useState("logIn");
-  if (user === "logIn") {
-    return <LogIn setUser={setUser} />;
+  const name = useSelector((state) => state.auth.name);
+  const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
+  const [authScreen, setAuthScreen] = useState();
+  const dispatch = useDispatch();
+  if (!isLoggedIn) {
+    if (authScreen === "signup") {
+      return <SignUp setAuthScreen={setAuthScreen} />;
+    } else {
+      return <LogIn setAuthScreen={setAuthScreen} />;
+    }
   }
-  if (user == "signUp") {
-    return <SignUp setUser={setUser} />;
-  }
-  if (user == "profile") {
-    return (
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: AppColors.background,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Text style={{ marginBottom: vs(10) }}>User</Text>
-        <AppListIcons text="Study Settings" />
-        <AppButton
-          style={{ marginTop: vs(10) }}
-          text="logout"
-          secondary
-          onPress={() => setUser("logIn")}
-        />
-      </View>
-    );
-  }
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: AppColors.background,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Text style={{ marginBottom: vs(10) }}>{name || "User"}</Text>
+      <AppListIcons text="Study Settings" />
+      <AppButton
+        style={{ marginTop: vs(10) }}
+        text="logout"
+        secondary
+        onPress={() => dispatch(logoutsuccess())}
+      />
+    </View>
+  );
 };
 
 export default Profile;

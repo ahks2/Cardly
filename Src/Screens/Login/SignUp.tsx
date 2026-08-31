@@ -13,13 +13,15 @@ import AppButton from "../../Components/AppButton";
 import { AppColors } from "../../Constants/AppColors";
 import { s, vs } from "react-native-size-matters";
 import AppLoadingButton from "../../Components/AppLoadingButton";
+import { useDispatch } from "react-redux";
+import { loginsuccess } from "../../Redux/Slicers/AuthSlicer";
 
-const SignUp = ({ setUser }) => {
+const SignUp = ({ setAuthScreen }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const dispatch = useDispatch();
   const Handle_Register = async () => {
     setLoading(true);
     try {
@@ -42,7 +44,9 @@ const SignUp = ({ setUser }) => {
 
       if (response.ok && data.status === "success") {
         setLoading(false);
-        setUser("profile");
+        dispatch(loginsuccess(data.user.name));
+
+        setAuthScreen("profile");
       } else {
         setLoading(false);
         Alert.alert("Registration Failed", data.message);

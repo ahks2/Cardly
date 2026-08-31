@@ -5,12 +5,14 @@ import AppButton from "../../Components/AppButton";
 import { AppColors } from "../../Constants/AppColors";
 import { useNavigation } from "@react-navigation/native";
 import AppLoadingButton from "../../Components/AppLoadingButton";
+import { useDispatch } from "react-redux";
+import { loginsuccess } from "../../Redux/Slicers/AuthSlicer";
 
-const LogIn = ({ setUser }) => {
+const LogIn = ({ setAuthScreen }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const dispatch = useDispatch();
   const handleLogIn = async () => {
     try {
       setLoading(true);
@@ -26,11 +28,11 @@ const LogIn = ({ setUser }) => {
         },
       );
       const data = await response.json();
-      console.log(data);
 
       if (response.ok && data.status === "success") {
         setLoading(false);
-        setUser("profile");
+        dispatch(loginsuccess(data.user.name));
+        setAuthScreen("profile");
       } else {
         Alert.alert("Login Failed", data.message || "Invalid credentials.");
         setLoading(false);
@@ -57,7 +59,11 @@ const LogIn = ({ setUser }) => {
       ) : (
         <AppButton primary text="Log in" onPress={() => handleLogIn()} />
       )}
-      <AppButton secondary text="Sign up" onPress={() => setUser("signUp")} />
+      <AppButton
+        secondary
+        text="Sign up"
+        onPress={() => setAuthScreen("signup")}
+      />
     </View>
   );
 };
